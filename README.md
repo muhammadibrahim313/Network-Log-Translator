@@ -1,145 +1,57 @@
-<div align="center"> 
+<div align="center">
 
-# 🌐 Network Log Translator
+# Network Log Translator
 
-### Because network errors shouldn't sound like alien transmissions
+**Paste a network error or log line and get a plain explanation and the steps to fix it, in your language.**
 
-[![Stars](https://img.shields.io/github/stars/networktranslator/awesome-network-translator?style=social)](https://github.com/networktranslator/network-translator/stargazers)
-[![Follow](https://img.shields.io/twitter/follow/netranslator?style=social)](https://twitter.com/netranslator)
-[![Powered by Groq](https://img.shields.io/badge/Powered%20by-Groq%20LLM-orange.svg)](https://groq.com)
-[![Made with Streamlit](https://img.shields.io/badge/Made%20with-Streamlit-FF4B4B.svg)](https://www.streamlit.io)
+A Streamlit app built at a hackathon, running Llama 3.3 70B on Groq.
 
-[Live Demo](https://networktranslator.com) • [Documentation](https://docs.networktranslator.com) • [Community](https://discord.gg/networktranslator)
-
-![Network Translator Demo](https://raw.githubusercontent.com/networktranslator/network-translator/main/assets/demo.gif)
+<img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit">
+<img src="https://img.shields.io/badge/Groq-Llama_3.3_70B-F55036?style=for-the-badge" alt="Groq">
+<img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11">
 
 </div>
 
-## 🤘 Why This Is Awesome
+## What it does
 
-Ever stared at a network error message feeling like you're decoding ancient hieroglyphics? We've been there. That's why we built Network Log Translator - your personal network error whisperer.
+Error messages like `DNS_PROBE_FINISHED_NO_INTERNET` or `SSL Handshake Failed` mean a lot to a network engineer and nothing to most people. This app turns them into a short explanation of what went wrong and what to try, step by step.
 
-```bash
-# Before Network Translator
-"DNS_PROBE_FINISHED_NO_INTERNET" 😕
+- **Text or voice input.** Type or paste the error, or say it out loud.
+- **One-click common errors.** DNS failure, connection timed out, no route to host, connection refused and SSL handshake failed.
+- **10 output languages.** English, Urdu, Spanish, French, Arabic, Afrikaans, Zulu, Xhosa, Sotho and Tswana.
 
-# After Network Translator
-"Yo! Your computer can't find the website because there's no internet connection. 
- Here's how to fix it..." 😎
+Example input:
+
+```
+SSL Handshake Failed
 ```
 
-## ✨ Features That Make Us Different
+The app explains what the error means in simple words and gives troubleshooting steps you can follow, in the language you picked.
 
-🎯 **Instant Error Translation**
-- From cryptic to crystal clear in milliseconds
-- Supports 10+ languages (yes, including Wakandan*)
-- Voice input for when typing feels like too much work
+## Run it locally
 
-🤖 **AI-Powered Magic**
-- Powered by Groq's LLaMA 3.3 70B - the beast of language models
-- Learns from every interaction (like a good student)
-- Provides solutions, not just translations
-
-🎨 **Sexy Interface**
-- Clean, modern UI that doesn't hurt your eyes
-- Dark mode included (because we're not savages)
-- Responsive design that works on everything from your phone to your smart fridge
-
-## 🚀 Quick Start (Because Time Is Money)
+You need Python 3.11 and a free [Groq API key](https://console.groq.com/keys).
 
 ```bash
-# Clone like a pro
-git clone https://github.com/networktranslator/network-translator.git
-
-# Install dependencies (get a coffee while you wait)
+git clone https://github.com/muhammadibrahim313/Network-Log-Translator.git
+cd Network-Log-Translator
 pip install -r requirements.txt
 
-# Set up your secret sauce
-echo "GROQ_API_KEY='your-magical-key-here'" > .streamlit/secrets.toml
+mkdir -p .streamlit
+cp secrets.toml.example .streamlit/secrets.toml
+# then edit .streamlit/secrets.toml and set GROQ_API_KEY
 
-# Launch this beauty
 streamlit run app.py
 ```
 
-## 🎮 Usage That Your Grandma Could Follow
+Voice input uses your computer's microphone through SpeechRecognition, so it works when you run the app locally. It needs PyAudio installed (`pip install pyaudio`).
 
-1. **Pick Your Poison**
-   ```python
-   # Choose input method
-   input_method = ["Text", "Voice"]  # We don't judge
-   ```
+You can also open the repo in GitHub Codespaces. The dev container installs everything and starts the app on port 8501.
 
-2. **Get Your Translation**
-   ```python
-   # It's literally this simple
-   error = "Connection refused"
-   solution = NetworkTranslator.translate(error)
-   print(solution)  # Magic happens here
-   ```
+## Team
 
-## 🧠 The Dream Team
+Muhammad Humam Tahir, Muhammad Ibrahim Qasmi, Ahmad Fakhar, Muhammad Zia, Tayyab Sajjad and Fafali Cheryl Akpedonu.
 
-Meet the wizards behind the magic:
+## Contact
 
-| Wizard | Speciality | Superpower |
-|--------|------------|------------|
-| Muhammad Humam Tahir | Backend Sorcery | Can debug in his sleep |
-| Muhammad Ibrahim Qasmi | Data Science Wizardry | Speaks fluent Python |
-| Ahmad Fakhar | AI Enchantment | Teaches machines to think |
-| Muhammad Zia | Software Engineering | Code whisperer |
-| Tayyab Sajjad | ML Magic | Neural network ninja |
-| Fafali Cheryl Akpedonu | Project Management | Herds cats professionally |
-
-## 💡 Pro Tips
-
-```javascript
-// Top secret tips for power users
-const proTips = {
-  tip1: "Use voice input while juggling",
-  tip2: "Dark mode helps you look cooler",
-  tip3: "Share solutions to earn karma points"
-};
-```
-
-## 🤝 Join Our Cult (I Mean, Community)
-
-We're always looking for fellow network whisperers. Here's how you can join:
-
-1. 🍴 Fork it
-2. 🔧 Hack it
-3. 🎉 Pull request it
-4. 🌟 Star it (this is important for our egos)
-
-## 🐛 Found a Bug?
-
-First, take a deep breath. Then:
-
-```python
-if found_bug:
-    create_issue()
-    make_coffee()
-    wait_for_fix()
-    be_happy()
-```
-
-## 📜 License
-
-MIT License (AKA do whatever you want but don't blame us)
-
-## 🙏 Special Thanks
-
-- Coffee ☕
-- Stack Overflow 🚀
-- That one person who actually reads READMEs 👀
-- You, for making it this far! 🌟
-
----
-
-<div align="center">
-
-**[⬆ back to top](#network-log-translator)**
-
-Made with ❤️ and probably too much caffeine
-
-*Wakandan support coming soon™
-</div>
+Open an issue, or reach me on [LinkedIn](https://www.linkedin.com/in/ibrahimqasmi313/) or [Kaggle](https://www.kaggle.com/ibrahimqasimi).
