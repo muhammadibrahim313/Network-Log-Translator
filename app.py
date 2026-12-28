@@ -109,7 +109,7 @@ def landing_page():
 
     Get started by navigating to the **Translator** page from the sidebar.
     """)
-    st.image("https://ideogram.ai/assets/image/lossless/response/fjemlPTxRSagPZPIt9w44Q", use_column_width=True)
+    st.image("https://ideogram.ai/assets/image/lossless/response/fjemlPTxRSagPZPIt9w44Q", width="stretch")
 
 # About Us Page
 def about_us_page():
