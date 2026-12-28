@@ -29,14 +29,15 @@ LANGUAGE_CODES = {
     'Tswana': 'tn-ZA'
 }
 
+AI_OFF = "The AI is not available right now. Everything else in this app still works."
+
 # Initialize Groq client
 def initialize_groq_client():
     """Initialize Groq API client."""
     try:
         return Groq(api_key=st.secrets["GROQ_API_KEY"])
-    except KeyError:
-        st.error("Groq API key not found. Please set it in Streamlit secrets.")
-        return None
+    except Exception:
+        return None  # the page still opens; the explanation says that the AI is not available
 
 # Generate explanation using Groq API
 def generate_explanation(client, log_text, language='en'):
@@ -69,16 +70,21 @@ def generate_explanation(client, log_text, language='en'):
             max_tokens=3000  # Increased max tokens
         )
         return chat_completion.choices[0].message.content
-    except Exception as e:
-        st.error(f"Error processing log: {e}")
-        return "Unable to process the log. Please check the input."
+    except Exception:
+        return AI_OFF
 
 # Speech-to-text conversion
 def speech_to_text(language_code):
     """Convert speech to text for a specific language."""
     recognizer = sr.Recognizer()
     
-    with sr.Microphone() as source:
+    try:
+        microphone = sr.Microphone()
+    except Exception:
+        st.info("Voice input needs a microphone on the computer that runs the app. Please type the error instead.")
+        return ""
+
+    with microphone as source:
         st.info(f"Listening... Please speak in {language_code}")
         recognizer.adjust_for_ambient_noise(source, duration=1)
         try:
@@ -143,8 +149,6 @@ def translator_page():
 
     # Groq Client Initialization
     groq_client = initialize_groq_client()
-    if not groq_client:
-        return
 
     # Common Error Buttons in Grid Layout
     st.write("**Quick Select Common Errors:**")
