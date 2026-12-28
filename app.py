@@ -61,12 +61,12 @@ def generate_explanation(client, log_text, language='en'):
         system_prompt = language_prompts.get(language, language_prompts['en'])
 
         chat_completion = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[
                 {"role": "system", "content": f"{system_prompt} Provide clear, detailed explanations of network errors with comprehensive troubleshooting steps."},
                 {"role": "user", "content": f"Provide a comprehensive explanation and detailed troubleshooting steps for this network error: {log_text}"}
             ],
-            max_tokens=1500  # Increased max tokens
+            max_tokens=3000  # Increased max tokens
         )
         return chat_completion.choices[0].message.content
     except Exception as e:
